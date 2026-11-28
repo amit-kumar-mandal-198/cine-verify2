@@ -30,7 +30,7 @@ class Settings:
     AWS_REGION: str = os.getenv("AWS_REGION", "ap-southeast-2")
     AWS_ACCESS_KEY_ID: str = os.getenv("AWS_ACCESS_KEY_ID", "")
     AWS_SECRET_ACCESS_KEY: str = os.getenv("AWS_SECRET_ACCESS_KEY", "")
-    DYNAMODB_TABLE_NAME: str = os.getenv("DYNAMODB_TABLE_NAME", "cineverify_verifications")
+    DYNAMODB_TABLE_NAME: str = os.getenv("DYNAMODB_TABLE_NAME", "cineverify2_verifications")
 
 
 settings = Settings()

@@ -11,7 +11,7 @@ on:
 
 env:
   AWS_REGION: ap-southeast-2
-  ECR_REPOSITORY: cineverify-backend
+  ECR_REPOSITORY: cineverify2-backend
   IMAGE_TAG: latest
 
 permissions:
