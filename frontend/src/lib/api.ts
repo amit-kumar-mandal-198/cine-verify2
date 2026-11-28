@@ -11,7 +11,8 @@ import type {
 } from "@/types/api";
 
 const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ||
+  "https://ci-493cf7fa876542799748d6c96e680ed0.ecs.ap-southeast-2.on.aws";
 const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK === "true";
 
 const REPORT_CACHE_PREFIX = "cineverify_report:";
