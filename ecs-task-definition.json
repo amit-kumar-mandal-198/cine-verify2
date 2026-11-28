@@ -1,0 +1,58 @@
+{
+  "family": "cineverify-backend",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "2048",
+  "memory": "4096",
+  "containerDefinitions": [
+    {
+      "name": "cineverify-backend",
+      "image": "cineverify-backend",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "hostPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "AWS_REGION",
+          "value": "ap-southeast-2"
+        },
+        {
+          "name": "DYNAMODB_TABLE_NAME",
+          "value": "cineverify_verifications"
+        },
+        {
+          "name": "SLM_MODEL_NAME",
+          "value": "hf.co/henery072/CineVerifAI"
+        },
+        {
+          "name": "OLLAMA_BASE_URL",
+          "value": "http://127.0.0.1:11434"
+        },
+        {
+          "name": "APP_ENV",
+          "value": "production"
+        },
+        {
+          "name": "CORS_ORIGINS",
+          "value": "*"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/cineverify-backend",
+          "awslogs-region": "ap-southeast-2",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}
