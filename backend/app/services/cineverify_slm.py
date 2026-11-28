@@ -15,16 +15,18 @@ import json
 import logging
 import re
 import urllib.request
+import os
 from typing import Any, Dict, List, Optional, Tuple
 
+from app.core.models_config import OLLAMA_BASE_URL, SLM_MODEL_NAME
 from app.schemas.claim import ClaimResult
 from app.schemas.evidence import EvidencePassage, StanceLabel
 from app.schemas.verdict import NLIResult, VerdictLabel
 
 logger = logging.getLogger(__name__)
 
-OLLAMA_API_URL = "http://127.0.0.1:11434/api/generate"
-MODEL_NAME = "cineverify"
+OLLAMA_API_URL = f"{OLLAMA_BASE_URL}/api/generate"
+MODEL_NAME = SLM_MODEL_NAME
 
 EXTRACTION_SYSTEM_PROMPT = (
     "You are CineVerify-AI, an expert Indian cinema fact-checking analyst. "

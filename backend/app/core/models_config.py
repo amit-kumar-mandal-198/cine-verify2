@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from app.config import settings
 
-# Local fine-tuned CineVerify SLM (Ollama)
-SLM_MODEL_NAME: str = "cineverify"
-OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
+# Local fine-tuned CineVerify SLM (Ollama / Hugging Face)
+SLM_MODEL_NAME: str = os.getenv("SLM_MODEL_NAME", "hf.co/henery072/CineVerifAI")
+OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
 
 # Legacy cloud model identifiers (retained for backward compatibility)
 GEMINI_MODEL_NAME: str = "gemini-3.5-flash-lite"
