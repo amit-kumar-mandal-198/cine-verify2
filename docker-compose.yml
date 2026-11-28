@@ -1,0 +1,67 @@
+version: "3.8"
+
+services:
+  # 1. Ollama AI Engine
+  ollama:
+    image: ollama/ollama:latest
+    container_name: cineverify_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+
+  # 2. Automatically pulls the fine-tuned CineVerify model from Hugging Face
+  model-puller:
+    image: curlimages/curl:latest
+    container_name: cineverify_model_puller
+    restart: "no"
+    depends_on:
+      - ollama
+    entrypoint: >
+      sh -c '
+        echo "Waiting for Ollama service to become healthy..."
+        while ! curl -s http://ollama:11434/api/tags > /dev/null; do
+          sleep 2
+        done
+        echo "Ollama is ready! Pulling model from Hugging Face (hf.co/henery072/CineVerifAI)..."
+        curl -s -X POST http://ollama:11434/api/pull -d "{\"name\": \"hf.co/henery072/CineVerifAI\"}"
+        echo "Model pull triggered successfully!"
+      '
+
+  # 3. FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cineverify_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - SLM_MODEL_NAME=hf.co/henery072/CineVerifAI
+      - APP_ENV=production
+      - CORS_ORIGINS=*
+    depends_on:
+      - ollama
+
+  # 4. Next.js Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: "http://localhost:8000"
+    container_name: cineverify_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  ollama_models:
+    driver: local
